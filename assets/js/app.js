@@ -13,6 +13,21 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const won = (n) => n.toLocaleString('ko-KR');
 
+  /* Korean particles: pick by the final syllable's batchim */
+  const hasBatchim = (word) => {
+    if (!word) return false;
+    const c = word.charCodeAt(word.length - 1);
+    if (c < 0xac00 || c > 0xd7a3) return false;
+    return (c - 0xac00) % 28 !== 0;
+  };
+  const josa = (word, withB, withoutB) => (hasBatchim(word) ? withB : withoutB);
+  const ro = (word) => {
+    if (!word) return '로';
+    const c = word.charCodeAt(word.length - 1);
+    const batchim = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0;
+    return (batchim === 0 || batchim === 8) ? '로' : '으로'; // ㄹ(8) also takes 로
+  };
+
   const STORE = {
     owner: 'ongi.ownerMode',
     soldout: 'ongi.soldout',
@@ -347,7 +362,7 @@
     $$('#parkOwner .seg button').forEach((b) => {
       b.classList.toggle('is-on', b.dataset.level === level);
     });
-    if (!opts || !opts.silent) toast(`주차장 혼잡도를 '${PARK_LABEL[level]}'으로 바꿨습니다`);
+    if (!opts || !opts.silent) toast(`주차장 혼잡도를 '${PARK_LABEL[level]}'${ro(PARK_LABEL[level])} 바꿨습니다`);
   }
 
   /* ---------------- order form ---------------- */
@@ -515,10 +530,12 @@
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     });
-    $$('#nav a').forEach((a) => a.addEventListener('click', () => {
+    const closeNav = () => {
       nav.classList.remove('is-open');
       burger.setAttribute('aria-expanded', 'false');
-    }));
+      burger.setAttribute('aria-label', '메뉴 열기');
+    };
+    $$('#nav a').forEach((a) => a.addEventListener('click', closeNav));
   }
 
   function initReveal() {
@@ -588,7 +605,8 @@
       const out = sw.getAttribute('aria-checked') === 'true'; // currently 판매중 -> becomes 품절
       setSoldout(id, out);
       const item = MENU.find((m) => m.id === id);
-      toast(`${item ? item.name : '메뉴'}을 ${out ? '품절' : '판매중'}으로 바꿨습니다`);
+      const st = out ? '품절' : '판매중';
+      toast(`${item ? item.name + josa(item.name, '을', '를') : '메뉴를'} ${st}${ro(st)} 바꿨습니다`);
     });
 
     /* owner controls */

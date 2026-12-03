@@ -34,6 +34,8 @@ body{
   font-size:16px;
   line-height:1.72;
   letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
@@ -66,6 +68,9 @@ em{ font-style:normal; }
   white-space:nowrap;
 }
 .btn:hover{ transform:translateY(-1px); }
+.btn:focus-visible,.tab:focus-visible,.sw:focus-visible,.seg button:focus-visible,.owner-fab:focus-visible,a:focus-visible,button:focus-visible{
+  outline:2px solid var(--terra); outline-offset:3px;
+}
 .btn-dark{ background:var(--espresso); color:var(--cream); }
 .btn-dark:hover{ background:var(--terra-deep); }
 .btn-line{ background:transparent; border-color:rgba(44,30,22,.28); color:var(--espresso); }
@@ -421,11 +426,10 @@ body.owner-on .m-badge.is-soldout{ display:inline-block; background:#B4462F; }
 .menu-card.is-soldout .m-price,
 .menu-card.is-soldout .m-kind{ opacity:.42; }
 .menu-card.is-soldout::after{
-  content:"오늘 소진";position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%) rotate(-8deg);
-  font-family:var(--serif);font-size:1.05rem;letter-spacing:.3em;
-  color:var(--terra-deep);border:1px solid rgba(168,95,50,.55);
-  padding:6px 14px 6px 18px;border-radius:2px;background:rgba(250,247,242,.72);
+  content:"오늘 소진";position:absolute;right:20px;bottom:58px;
+  font-family:var(--serif);font-size:.92rem;letter-spacing:.18em;
+  color:var(--terra-deep);border:1px solid rgba(168,95,50,.5);
+  padding:3px 10px 4px 12px;border-radius:2px;background:rgba(250,247,242,.8);
   pointer-events:none;
 }
 body.owner-on .menu-card.is-soldout::after{ content:none; }
@@ -714,7 +718,7 @@ body.owner-on .menu-card.is-soldout .m-price{ opacity:.55; }
   .nav{
     position:fixed;inset:68px 0 auto 0;
     flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(250,247,242,.98);
+    background:var(--cream);
     -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
     padding:8px var(--pad) 22px;
@@ -763,7 +767,8 @@ body.owner-on .menu-card.is-soldout .m-price{ opacity:.55; }
   .order-photo-cap{ flex-direction:column;gap:2px; }
   .visit-info > div{ gap:12px; }
   .visit-info dt{ width:60px; }
-  .owner-fab{ padding:11px 16px;font-size:.74rem; }
+  .owner-fab{ padding:10px 15px;font-size:.72rem;bottom:12px;right:12px; }
+  .owner-fab .fab-text{ max-width:130px; }
   .fab-tip{ right:12px;left:12px;max-width:none;bottom:calc(clamp(16px,3vw,32px) + 56px); }
   .foot-grid{ flex-direction:column;gap:32px; }
   .foot-bottom{ flex-direction:column;gap:8px; }
