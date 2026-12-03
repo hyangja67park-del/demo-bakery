@@ -189,16 +189,18 @@
     }
 
     // schedule rows
+    const lastMin = phase.last ? toMin(phase.last.time) : -999;
+    const freshNow = st.key === 'open' && phase.last && (phase.t - lastMin) <= 40;
     $$('#schedItems li').forEach((li) => {
       const bt = toMin(li.dataset.time);
-      li.classList.toggle('is-now', bt === (phase.last ? toMin(phase.last.time) : -1) && st.key === 'open');
-      li.classList.toggle('is-past', bt < phase.t);
+      li.classList.toggle('is-now', freshNow && bt === lastMin);
+      li.classList.toggle('is-past', !(freshNow && bt === lastMin) && bt <= phase.t);
       const tag = $('.sched-tag', li);
       if (!tag) return;
-      if (bt === (phase.last ? toMin(phase.last.time) : -1) && st.key === 'open') {
+      if (freshNow && bt === lastMin) {
         tag.textContent = '지금 나왔어요';
         tag.classList.add('is-now-tag');
-      } else if (bt < phase.t) {
+      } else if (bt <= phase.t) {
         tag.textContent = '오늘 완료';
         tag.classList.remove('is-now-tag');
       } else {
