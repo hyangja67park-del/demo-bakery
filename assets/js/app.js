@@ -554,7 +554,10 @@
 
   function initHeader() {
     const head = $('#siteHead');
-    const onScroll = () => head.classList.toggle('is-stuck', window.scrollY > 12);
+    const onScroll = () => {
+      head.classList.toggle('is-stuck', window.scrollY > 12);
+      document.body.classList.toggle('scrolled', window.scrollY > 320);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     // owner bar sits under the header: offset content

@@ -771,8 +771,11 @@ body.owner-on .menu-card.is-soldout .m-price{ opacity:.55; }
   .order-photo-cap{ flex-direction:column;gap:2px; }
   .visit-info > div{ gap:12px; }
   .visit-info dt{ width:60px; }
-  .owner-fab{ padding:10px 15px;font-size:.72rem;bottom:12px;right:12px; }
+  .owner-fab{ padding:10px 15px;font-size:.72rem;bottom:12px;right:12px;
+    transform:translateY(90px);opacity:0;pointer-events:none; }
+  body.scrolled .owner-fab{ transform:none;opacity:1;pointer-events:auto; }
   .owner-fab .fab-text{ max-width:130px; }
+  .eyebrow{ font-size:.58rem;letter-spacing:.15em;margin-bottom:22px; }
   .fab-tip{ right:12px;left:12px;max-width:none;bottom:calc(clamp(16px,3vw,32px) + 56px); }
   .foot-grid{ flex-direction:column;gap:32px; }
   .foot-bottom{ flex-direction:column;gap:8px; }
