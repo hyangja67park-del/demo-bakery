@@ -104,6 +104,32 @@
         <div><dt>무료 주차</dt><dd>120 <span>대</span></dd></div>
         <div><dt>좌석</dt><dd>180 <span>석</span></dd></div>
       </dl>
+
+      <aside class="status-card reveal d4" aria-label="실시간 영업 상태">
+        <div class="status-top">
+          <span class="status-badge" id="statusBadge" data-state="open"><i></i>영업 중</span>
+          <span class="status-clock" id="statusClock">--:-- 기준</span>
+        </div>
+        <p class="status-hours">매일 09:00 – 22:00 <span>· 브레이크 15:00 – 15:30</span></p>
+
+        <div class="status-row">
+          <span class="status-label">다음 빵</span>
+          <strong id="nextBake">계산 중</strong>
+        </div>
+
+        <div class="status-row notice-row">
+          <span class="status-label">오늘의 공지</span>
+          <p class="notice-text" id="noticeText">오늘 오후 6시, 저녁 식사빵이 나옵니다. 주차장은 2층 뷰 라운지 이용 시 더 여유롭습니다.</p>
+          <textarea class="notice-edit" id="noticeEdit" maxlength="90" rows="2" hidden aria-label="Today's notice (owner mode)"></textarea>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">주차장</span>
+          <span class="park-pill" id="parkPill" data-level="normal"><i></i><b>보통</b> · 120대</span>
+        </div>
+
+        <p class="status-owner-hint" id="statusOwnerHint" hidden>글자를 눌러 공지를 고치고, 주차 혼잡도는 <b>공간 안내</b>에서 바꿀 수 있어요.</p>
+      </aside>
     </div>
 
     <div class="hero-visual reveal d2">
@@ -116,31 +142,7 @@
       </div>
     </div>
 
-    <aside class="status-card reveal d3" aria-label="실시간 영업 상태">
-      <div class="status-top">
-        <span class="status-badge" id="statusBadge" data-state="open"><i></i>영업 중</span>
-        <span class="status-clock" id="statusClock">--:-- 기준</span>
-      </div>
-      <p class="status-hours">매일 09:00 – 22:00 <span>· 브레이크 15:00 – 15:30</span></p>
-
-      <div class="status-row">
-        <span class="status-label">다음 빵</span>
-        <strong id="nextBake">계산 중</strong>
-      </div>
-
-      <div class="status-row notice-row">
-        <span class="status-label">오늘의 공지</span>
-        <p class="notice-text" id="noticeText">오늘 오후 6시, 저녁 식사빵이 나옵니다. 주차장은 2층 뷰 라운지 이용 시 더 여유롭습니다.</p>
-        <textarea class="notice-edit" id="noticeEdit" maxlength="90" rows="2" hidden aria-label="Today's notice (owner mode)"></textarea>
-      </div>
-
-      <div class="status-row">
-        <span class="status-label">주차장</span>
-        <span class="park-pill" id="parkPill" data-level="normal"><i></i><b>보통</b> · 120대</span>
-      </div>
-
-      <p class="status-owner-hint" id="statusOwnerHint" hidden>글자를 눌러 공지를 고치고, 주차 혼잡도는 <b>공간 안내</b>에서 바꿀 수 있어요.</p>
-    </aside>
+    </div>
   </section>
 
   <!-- ================= MARQUEE ================= -->

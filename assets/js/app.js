@@ -169,7 +169,7 @@
       const diff = toMin(phase.next.time) - phase.t;
       nextEl.textContent = `${phase.next.time} · ${phase.next.name} (${rel(diff)} 후)`;
     } else {
-      nextEl.textContent = '오늘 구운 빵은 모두 나왔습니다';
+      nextEl.textContent = `내일 09:00 · ${BAKES[0].name}`;
     }
 
     // live line under section intro
