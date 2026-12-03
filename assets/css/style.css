@@ -464,6 +464,26 @@ body.owner-on .menu-card.is-soldout .m-price{ opacity:.55; }
 }
 .owner-inline-hint{ color:var(--terra-deep);font-weight:600; }
 
+.pairing{
+  display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:clamp(14px,2.4vw,30px);
+  align-items:center;margin-top:clamp(48px,6vw,80px);
+  padding-top:clamp(32px,4vw,52px);border-top:1px solid var(--line);
+}
+.pairing-img{ position:relative;overflow:hidden;border-radius:2px; }
+.pairing-img img{ width:100%;aspect-ratio:3/3.6;object-fit:cover;transition:transform .9s var(--ease); }
+.pairing-img:hover img{ transform:scale(1.03); }
+.pairing-img:nth-of-type(2) img{ aspect-ratio:3/3.6; }
+.pairing-img figcaption{
+  position:absolute;left:12px;bottom:12px;font-size:.66rem;letter-spacing:.06em;
+  background:rgba(250,247,242,.92);padding:4px 10px;border-radius:999px;color:var(--espresso-soft);
+}
+.pairing-copy{ text-align:center;padding:0 clamp(4px,1.6vw,22px); }
+.pairing-copy .sec-label{ justify-content:center;margin-bottom:16px; }
+.pairing-copy h3{ font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.45;font-weight:700;letter-spacing:-.035em;word-break:keep-all; }
+.pairing-copy p{ margin-top:16px;font-size:.82rem;line-height:1.9;color:var(--espresso-soft);word-break:keep-all; }
+.pairing-price{ margin-top:18px !important;font-size:.8rem !important;color:var(--muted) !important; }
+.pairing-price span{ display:inline-block;margin-left:6px;font-weight:700;color:var(--terra-deep); }
+
 /* =========================================================
    03 SPACE
    ========================================================= */
@@ -745,6 +765,9 @@ body.owner-on .menu-card.is-soldout .m-price{ opacity:.55; }
   .sched-intro{ position:static; }
   .order-grid,.visit-grid{ grid-template-columns:1fr; }
   .space-cards{ grid-template-columns:1fr; }
+  .pairing{ grid-template-columns:1fr; gap:18px; }
+  .pairing-copy{ order:-1; }
+  .pairing-img img{ aspect-ratio:4/3; }
   .menu-note{ text-align:left; }
   .foot-cols{ gap:32px 48px; }
 }
